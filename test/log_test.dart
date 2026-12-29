@@ -21,21 +21,21 @@ void main() {
       final root = Logger.root;
       check(root).identicalTo(Logger.root);
       check(root.name).equals('dart');
-      check(root.parent).isNull();
-      check(root.dispatchToParents).isNull();
-      check(root.dispatchToHandlers).isNull();
+      check(root.parent).isNull;
+      check(root.dispatchToParents).isNull;
+      check(root.dispatchToHandlers).isNull;
       check(root.fullName).equals('');
-      check(root.handlers).isNotEmpty();
+      check(root.handlers).isNotEmpty;
     });
     test('child', () {
       final child = Logger('constructors.parent.child');
       check(child).identicalTo(Logger('constructors.parent.child'));
       check(child.name).equals('child');
       check(child.parent).identicalTo(Logger('constructors.parent'));
-      check(child.dispatchToParents).isNull();
-      check(child.dispatchToHandlers).isNull();
+      check(child.dispatchToParents).isNull;
+      check(child.dispatchToHandlers).isNull;
       check(child.fullName).equals('constructors.parent.child');
-      check(child.handlers).isEmpty();
+      check(child.handlers).isEmpty;
     });
   });
   group('levels', () {
@@ -50,7 +50,7 @@ void main() {
         Level.fatal,
         Level.off,
       ];
-      check(naturalComparable<Level>.isStrictlyOrdered(levels)).isTrue();
+      check(naturalComparable<Level>.isStrictlyOrdered(levels)).isTrue;
     });
     test('trace', () {
       root.trace('Trace');
@@ -105,7 +105,7 @@ void main() {
       innerLogger.dispatchToParents = (record) => false;
       innerLogger.info('Propagation');
       check(innerHandler.buffer).deepEquals([isRecord(message: 'Propagation')]);
-      check(rootHandler.buffer).isEmpty();
+      check(rootHandler.buffer).isEmpty;
     });
     test('dynamic', () {
       innerLogger.dispatchToParents = (record) => record.level >= Level.info;
@@ -155,7 +155,7 @@ void main() {
     test('false', () {
       innerLogger.dispatchToHandlers = (record) => false;
       innerLogger.info('Handled');
-      check(innerHandler.buffer).isEmpty();
+      check(innerHandler.buffer).isEmpty;
       check(rootHandler.buffer).deepEquals([isRecord(message: 'Handled')]);
     });
     test('dynamic', () {
