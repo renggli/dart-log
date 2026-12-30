@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:more/collection.dart';
@@ -62,8 +63,14 @@ class SyslogHandler extends Handler {
     if (addresses.isEmpty) {
       throw FileSystemException('$host:$port not found');
     }
-    _address = addresses.first;
-    _socket = await RawDatagramSocket.bind(InternetAddress.loopbackIPv4, 0);
+    final address = addresses.first;
+    _address = address;
+    _socket = await RawDatagramSocket.bind(
+      address.type == InternetAddressType.IPv6
+          ? InternetAddress.anyIPv6
+          : InternetAddress.anyIPv4,
+      0,
+    );
   }
 
   Future<void> close() async {
@@ -109,6 +116,6 @@ class SyslogHandler extends Handler {
     }
     buffer.write(message.take(1024));
     buffer.write('\u0000');
-    _socket?.send(buffer.toString().codeUnits, _address!, port);
+    _socket?.send(utf8.encode(buffer.toString()), _address!, port);
   }
 }
